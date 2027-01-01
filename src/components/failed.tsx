@@ -1,0 +1,2 @@
+"use client";
+export function Failed({ reset }: { error: Error; reset: () => void }) { return <div className="card grid justify-items-center gap-2 px-6 py-16 text-center"><h1 className="text-2xl">This page could not load</h1><p className="max-w-[48ch] text-muted">Your data is safe. The connection to the database may have dropped for a moment.</p><button className="btn btn-main mt-4" onClick={reset}>Try again</button></div>; }

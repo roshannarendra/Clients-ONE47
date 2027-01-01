@@ -1,0 +1,6 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { db } from "@/lib/supabase";
+export async function GET(req: NextRequest) {
+  const code = req.nextUrl.searchParams.get("code"); const ok = code && !(await (await db()).auth.exchangeCodeForSession(code)).error;
+  return NextResponse.redirect(new URL(ok ? "/reset" : "/forgot", process.env.NEXT_PUBLIC_SITE_URL));
+}
