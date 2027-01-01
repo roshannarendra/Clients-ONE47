@@ -1,5 +1,32 @@
 # ONE47 Client Portal
 
+There are two versions here. **The simple version in `docs/` runs on GitHub alone.** Clients open a direct link, with no login.
+
+## Simple version (GitHub only)
+
+**Turn it on, once:** Settings > Pages > Source: Deploy from a branch > Branch `main`, folder `/docs` > Save. Wait two minutes.
+
+- Admin page: https://roshannarendra.github.io/Clients-ONE47/admin.html
+- Client link: `https://roshannarendra.github.io/Clients-ONE47/#username.key`
+
+The admin page asks for a GitHub token the first time. Create a fine-grained token for this repository only, with Contents: Read and write. Then save the admin link it shows you.
+
+**How it stays private**
+- Each client's data is encrypted (AES-GCM) before it is saved here. The key is only in that client's link, so this repository can be public.
+- Anyone who has a client's link can open that client's page. To cut off access, use Access > Replace link or Pause portal. Older copies stay in the Git history and still open with the old key.
+- Client usernames and the times of changes are visible in the repository. Use a code name if a client must stay secret.
+- Shared files are links, so set their sharing in Drive, Dropbox or Figma.
+- Keep the admin link and the token to yourself. Nobody can recover the admin link.
+
+**What it does not do:** clients cannot save anything on the page. Approve, Request revision and questions open a ready-written WhatsApp or email message, and you update the status yourself. There are no logins, uploads or automatic notifications.
+
+---
+
+# Full version (logins, uploads, saved approvals)
+
+Needs Supabase and a host such as Vercel. The rest of this guide is about this version.
+
+
 Agency dashboard at `/admin`, private client dashboards at `/portal/client-name`.
 Next.js 16, Tailwind CSS, Supabase (database, sign-in, file storage), Recharts.
 
