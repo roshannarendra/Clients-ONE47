@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint src",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote",
     "test": "node --test tests/isolation.test.mjs"
   },
   "dependencies": {

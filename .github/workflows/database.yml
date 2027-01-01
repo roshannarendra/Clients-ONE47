@@ -1,0 +1,31 @@
+# Adds the portal's tables and security rules to your Supabase project.
+# Run it from GitHub: Actions > Set up database > Run workflow. Safe to run again after updates.
+name: Set up database
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: database
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - name: Check the three secrets are filled in
+        run: |
+          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD PROJECT_REF; do
+            if [ -z "${!name}" ]; then echo "::error::A secret is missing: ${name/#PROJECT_REF/SUPABASE_PROJECT_REF}. Add it in Settings > Secrets and variables > Actions."; exit 1; fi
+          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Add tables and security rules
+        run: |
+          npx supabase link --project-ref "$PROJECT_REF"
+          npx supabase db push --remote --yes

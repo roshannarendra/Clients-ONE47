@@ -6,16 +6,17 @@ Next.js 16, Tailwind CSS, Supabase (database, sign-in, file storage), Recharts.
 ## Put it online (about 20 minutes)
 
 1. **Create a Supabase project** at supabase.com. Save the database password.
-2. **Add the tables.** In this folder:
-   ```
-   npm install
-   npx supabase login
-   npx supabase link --project-ref YOUR-PROJECT-REF
-   npx supabase db push
-   ```
+2. **Add the tables, from GitHub.** In the repository, open Settings > Secrets and variables > Actions and add three secrets:
+   - `SUPABASE_PROJECT_REF`: the 20 letters in your Supabase project address
+   - `SUPABASE_DB_PASSWORD`: the database password from step 1
+   - `SUPABASE_ACCESS_TOKEN`: create one at supabase.com/dashboard/account/tokens
+
+   Then open Actions > Set up database > Run workflow. Wait for the green tick.
+
+   Or from a terminal: `npm install`, `npx supabase login`, `npx supabase link --project-ref YOUR-PROJECT-REF`, `npx supabase db push --remote`.
 3. **Turn off public sign-ups.** Supabase > Authentication > Sign In / Providers: switch off "Allow new users to sign up". Leave Email on. People join only through your invite links.
 4. **Set the reset link address.** Supabase > Authentication > URL Configuration: set Site URL to your portal address, and add `https://YOUR-DOMAIN/auth/callback` to Redirect URLs.
-5. **Deploy.** Push this folder to a private GitHub repository and import it in Vercel. Add the values listed in `.env.example`. Use a subdomain such as `portal.one47.online`, and set `NEXT_PUBLIC_SITE_URL` to it.
+5. **Deploy.** Import this GitHub repository in Vercel. Every change on `main` goes live by itself after that. Add the values listed in `.env.example`. Use a subdomain such as `portal.one47.online`, and set `NEXT_PUBLIC_SITE_URL` to it.
 6. **Open the site.** The setup page appears once. Enter your `SETUP_CODE` and create the owner account.
 
 Any Node.js 20+ host also works: `npm run build`, then `npm start`.
